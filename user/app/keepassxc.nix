@@ -25,6 +25,10 @@
       [SSHAgent]
       Enabled=true
 
+      [KeeShare]
+      Active="<KeeShare><Active><Export/></Active></KeeShare>"
+      QuietSuccess=true
+
       [Security]
       LockDatabaseIdle=false
       LockDatabaseScreenLock=true
