@@ -348,6 +348,13 @@ in
     # doesn't work here: secure-exec drops nix-ld's LD_LIBRARY_PATH.
     boot.kernel.sysctl."kernel.yama.ptrace_scope" = 0;
 
+    # Syncthing's Workspace folder alone needs ~475k inotify watches (one per
+    # directory; AI-org worktrees keep adding more). The NixOS default of
+    # 524288 is also root's budget, which syncthing (PrivateUsers=yes) and
+    # nix sandbox builds draw from, since their userns are root-owned.
+    # 1048576 is the kernel's own RAM-scaled ceiling; ~1 KiB pinned per watch.
+    boot.kernel.sysctl."fs.inotify.max_user_watches" = 1048576;
+
     # Wayland + NVIDIA environment variables
     environment.sessionVariables = {
       GBM_BACKEND = "nvidia-drm";
