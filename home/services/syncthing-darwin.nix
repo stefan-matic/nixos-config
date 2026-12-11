@@ -51,9 +51,10 @@ in
         };
 
         # The home-directory folder. Despite the id it is not the flake
-        # checkout -- on ZVIJER its path is /home/stefanmatic/ and an
-        # allowlist .stignore narrows it to about ten dotfiles. Same shape
-        # here, pointed at the real home so the paths line up with linux.
+        # checkout -- on ZVIJER its path is /home/stefanmatic/ and the
+        # allowlist .stignore in ./syncthing-stignore.nix narrows it to about
+        # ten dotfiles. Same shape here, pointed at the real home so the
+        # paths line up with linux.
         "dotfiles" = {
           id = "dotfiles";
           label = "Linux - dotfiles";
@@ -63,45 +64,4 @@ in
       };
     };
   };
-
-  # Allowlist ignore pattern, mirroring the one on the linux hosts: the
-  # folder is the whole home directory, and everything is ignored except the
-  # handful of paths explicitly re-included with `!`. First match wins, so
-  # the narrower ignores have to come before the broader includes.
-  #
-  # .stignore is per-device and is never itself synced, so this Mac copy can
-  # legitimately differ from the linux one. Three entries have to.
-  home.file.".stignore".text = ''
-    // gnupg lockfiles are per-machine noise
-    .gnupg/**/*.lock
-    .gnupg/**/.#lk*
-
-    // MAC-ONLY: the linux hosts have neither of these -- both are written
-    // by home-manager here as /nix/store symlinks, and gpg-agent.conf points
-    // at pinentry_mac which does not exist on linux. Syncing either would
-    // land a dangling symlink on ZVIJER and break gpg there.
-    .gnupg/gpg-agent.conf
-    .gnupg/gpg.conf
-
-    // MAC-ONLY: ~/.dotfiles is the flake checkout. Git already syncs it via
-    // its remote, and this repo's own .stignore explains why syncthing must
-    // not carry a git working tree alongside it.
-    .dotfiles
-
-    // Below matches the linux allowlist exactly. ~/.ssh/config and
-    // ~/.gitconfig are plain synced files here, same as on the linux hosts:
-    // home/darwin.nix deliberately does not use programs.ssh for that reason.
-    !.gitconfig
-    !.ssh
-    !.aws
-    !.kube
-    !.z
-    !.zsh_history
-    !.gnupg
-    !.config/espanso/match/private.yml
-    !.claude.json
-    **/.local/**
-    **
-    *
-  '';
 }
