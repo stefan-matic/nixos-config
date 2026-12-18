@@ -179,6 +179,9 @@ in
         "video"
         "openrazer"
       ];
+      openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDJ2jVUL/jANIzKv14MfJN6bNQzYD41BJssTZiDL34sk stefan@matic.ba"
+      ];
     };
 
     # Ensure plugdev group exists
@@ -403,6 +406,19 @@ in
 
     # TeamViewer remote desktop service
     services.teamviewer.enable = true;
+
+    # SSH server - key-only; reachability limited to the VPN VLAN at the router
+    services.openssh = {
+      enable = true;
+      settings = {
+        PermitRootLogin = "no";
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+      };
+      # ~/.ssh is syncthing-shared with the macbook (JumpCloud-managed
+      # authorized_keys); only trust keys declared in Nix.
+      authorizedKeysInHomedir = false;
+    };
 
     # Create /bin/python3 symlink for applications that expect it
     systemd.tmpfiles.rules = [
