@@ -181,6 +181,8 @@ in
       ];
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDJ2jVUL/jANIzKv14MfJN6bNQzYD41BJssTZiDL34sk stefan@matic.ba"
+        # Hermes relay on Unraid: drives claude/codex tmux sessions
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPpOWM3TMQJQ08W+vt9g6hWfX6MWK9mfMWSJeb3Y9nTl hermes-relay@unraid"
       ];
     };
 
