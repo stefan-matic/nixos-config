@@ -109,7 +109,7 @@ in
       fast-track.amazon-q-cli
 
       # Speech-to-text, wayland-bound
-      unstable.voxtype
+      bleeding-edge.voxtype # unstable 1.1.1 fails to link sqlite; not in stable
 
       # Virtualization (user-level) - KVM/QEMU wrapper
       quickemu
