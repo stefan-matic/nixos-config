@@ -26,6 +26,7 @@
     # Media Players
     vlc
     mpv
+    spotify
 
     # Productivity
     libreoffice-qt-stable
