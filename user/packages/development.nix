@@ -66,7 +66,7 @@ in
       bleeding-edge.claude-code
       fast-track.claude-monitor
       fast-track.opencode
-      bleeding-edge.codex
+      fast-track.codex
       ollama # CLI client (service runs on ZVIJER with CUDA)
       sox # Audio recording for Claude Code /voice
 
