@@ -58,6 +58,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Hermes Agent (Nous Research) - CLI + Electron desktop app.
+    # nixpkgs NOT followed: no binary cache, and its pnpm/uv2nix hashes
+    # are only tested against upstream's own pin.
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     # Nix-on-Droid for Android devices (all pinned to 24.05)
     nixpkgs-android.url = "github:NixOS/nixpkgs/nixos-24.05";
     home-manager-android = {

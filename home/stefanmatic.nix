@@ -33,6 +33,7 @@ in
 
     # Application configurations
     ../user/app/swappy
+    ../user/app/hermes.nix
 
     # Services
     ./services/rustdesk.nix
