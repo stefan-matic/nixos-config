@@ -41,6 +41,13 @@ in
       inherit systemSettings userSettings;
     };
 
+    # Cap parallel build load: 14 GB RAM, nproc=12. The nix default max-jobs=auto
+    # (=12) with cores=0 runs up to 12 heavy C++ derivations at once, each
+    # spawning unlimited cc1plus threads, which OOM-kills the build (e.g.
+    # kio-extras). max-jobs * cores = 8 stays under nproc and bounds peak RAM.
+    nix.settings.max-jobs = 2;
+    nix.settings.cores = 4;
+
     # Home-manager user configuration
     home-manager.extraSpecialArgs.terminalFontSize = 9; # Laptop screen
     home-manager.users.${userSettings.username} = {
