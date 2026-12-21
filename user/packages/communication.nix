@@ -21,10 +21,10 @@
     element-desktop
     # Remote Desktop
     remmina
-    # 1.4.6 vendor-staging FOD (rustdesk wezterm submodule fetch via
-    # fetch-cargo-vendor-util-v2) fails with exit 123; not cached. Stable's
-    # 1.4.3 vendor is cached, so it skips the broken git fetch entirely.
-    stable.rustdesk
+    # Was pinned to stable 1.4.3 to dodge the 1.4.6 wezterm-vendor FOD bug.
+    # Stable's cargo-auditable 0.6.5 now panics under rustc 1.91.1, so back to
+    # unstable: 1.4.9 vendor fetches clean and cargo-auditable 0.7.5 is fixed.
+    rustdesk
 
     thunderbird
   ];
