@@ -15,6 +15,9 @@
     wayfarer
     unstable.kiro
 
+    # PDF Editing
+    masterpdfeditor
+
     # Text Expander
     espanso-wayland
 
