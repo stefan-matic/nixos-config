@@ -64,6 +64,7 @@ in
     home-manager.users.${userSettings.username} = {
       imports = [
         ../../home/stefanmatic.nix
+        ../../home/services/zvijer-telemetry/zvijer-telemetry.nix
         ../../user/wm/niri/ZVIJER.nix
         ../../user/wm/dms/dsearch.nix
         ../../user/wm/dms/dankcalendar.nix
