@@ -210,6 +210,12 @@
   # SSH agent - disabled when Niri is enabled (Niri uses GNOME keyring gcr-ssh-agent)
   programs.ssh.startAgent = lib.mkDefault (!config.programs.niri.enable);
 
+  # Run AppImages (e.g. HueForge) via appimage-run; binfmt makes them directly executable
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
   # Enable nix-ld for running generic Linux binaries (e.g. OpenDeck plugins)
   programs.nix-ld.enable = true;
   # System libs that pip-installed PySide6/Qt wheels expect (e.g. BonkScanner)

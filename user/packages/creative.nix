@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   # Creative and media production tools
@@ -30,4 +30,18 @@
 
     asciiquarium-transparent
   ];
+
+  # HueForge: paid AppImage (login-gated download, not in nixpkgs). Drop new
+  # versions at ~/Applications/HueForge/HueForge.AppImage; runs via appimage-run
+  # (programs.appimage in hosts/_common/client.nix).
+  xdg.desktopEntries.hueforge =
+    let
+      dir = "${config.home.homeDirectory}/Applications/HueForge";
+    in
+    {
+      name = "HueForge";
+      exec = "appimage-run ${dir}/HueForge.AppImage";
+      icon = "${dir}/HueForge.png";
+      categories = [ "Graphics" ];
+    };
 }
