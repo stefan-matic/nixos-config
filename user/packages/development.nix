@@ -74,7 +74,7 @@ in
       unstable.gnumake
 
       # Random
-      terminal-typeracer
+      stable.terminal-typeracer # unstable 2.1.5 needs libgit2 <1.8
 
       mkcert
 
