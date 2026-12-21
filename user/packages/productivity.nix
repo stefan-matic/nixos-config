@@ -8,7 +8,7 @@
     unstable.affine
 
     # VPN Clients
-    proton-vpn
+    fast-track.proton-vpn
     wgnord
 
     # Utilities
