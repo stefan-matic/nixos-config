@@ -199,6 +199,7 @@ in
           "browser.startup.homepage" = "about:home";
         };
         containers = containerConfig;
+        containersForce = true; # Firefox rewrites containers.json; stale .hm-backup blocks HM activation
       };
 
       # Trustsoft work profile
@@ -211,6 +212,7 @@ in
           "browser.startup.homepage" = "about:home";
         };
         containers = containerConfig;
+        containersForce = true; # Firefox rewrites containers.json; stale .hm-backup blocks HM activation
       };
 
       # OpenVPN work profile
@@ -223,6 +225,7 @@ in
           "browser.startup.homepage" = "about:home";
         };
         containers = containerConfig;
+        containersForce = true; # Firefox rewrites containers.json; stale .hm-backup blocks HM activation
       };
     };
   };
