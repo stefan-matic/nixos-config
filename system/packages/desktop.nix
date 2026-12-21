@@ -30,6 +30,7 @@
     xdotool
     kdotool
     ydotool
+    libinput # `libinput debug-events` CLI (DMS Bongo Cat plugin)
 
     # Mesa (OpenGL demos/testing)
     mesa-demos
