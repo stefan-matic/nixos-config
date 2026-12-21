@@ -106,7 +106,7 @@ in
       # Temp disabled 2026-06-03: aaddrick patcher fails on Claude Desktop
       # 1.10628.0 (addTrustedFolder anchor not found). Re-enable when upstream fixes.
       # claude-desktop
-      fast-track.amazon-q-cli
+      # fast-track.amazon-q-cli # no longer needed
 
       # Speech-to-text, wayland-bound
       bleeding-edge.voxtype # unstable 1.1.1 fails to link sqlite; not in stable
