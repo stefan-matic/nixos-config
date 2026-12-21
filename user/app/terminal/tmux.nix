@@ -308,7 +308,9 @@ in
 
       # Claude Code compatibility: allow OSC passthrough, extended keys
       # (Shift+Enter, Ctrl+modifiers), and advertise extkeys to inner apps.
-      set -g allow-passthrough on
+      # "all" (not "on") also passes through from hidden panes; Codex
+      # requires it for inline image previews.
+      set -g allow-passthrough all
       set -s extended-keys on
       set -as terminal-features 'xterm*:extkeys'
 
