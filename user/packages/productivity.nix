@@ -21,9 +21,6 @@
     # Terminal Enhancements
     fastfetch
 
-    # Stream Deck & Hardware Control
-    opendeck
-
     # Jumpin keyboard
     vial
 

@@ -206,6 +206,9 @@ in
   home.file.".config/DankMaterialShell/plugins/NixMonitor/config.json".source =
     ../dms/dms-plugins/nixMonitor-config.json;
 
+  # OpenDeck (Stream Deck) — ZVIJER-only (Stream Deck hardware lives here).
+  home.packages = [ pkgs.opendeck ];
+
   # OpenDeck (Stream Deck) as a managed user service. Replaces the niri
   # spawn-at-startup so shutdown can SIGKILL its whole cgroup (Wine
   # winedevice.exe ignores SIGTERM) instead of waiting out the stop timeout.
