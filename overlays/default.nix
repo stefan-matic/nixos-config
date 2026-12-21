@@ -8,17 +8,11 @@
   # https://nixos.wiki/wiki/Overlays
   # Every override here works around a linux-only build failure, so they are
   # scoped to linux. Applying them on darwin changes the derivation hash and
-  # costs a binary-cache miss (a local openldap / pipx / python build) to fix
+  # costs a binary-cache miss (a local pipx / python build) to fix
   # problems that platform doesn't have.
   modifications =
     final: prev:
     prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
-      # openldap-2.6.13 test017-syncreplication-refresh is upstream-flaky and
-      # blocks lutris fhsenv build. Skip tests until nixpkgs lands a fix.
-      openldap = prev.openldap.overrideAttrs (_: {
-        doCheck = false;
-      });
-
       # pipx 1.8.0 test_package_specifier asserts the old "name@url" form, but the
       # newer packaging lib normalizes to "name @ url" (added spaces). Upstream
       # test rot, not a real defect. Skip tests until nixpkgs bumps pipx.
