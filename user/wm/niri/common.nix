@@ -329,6 +329,7 @@
         Mod+Return { spawn "ghostty"; }
         Mod+E { spawn "dolphin"; }
         Mod+T hotkey-overlay-title="Kate Editor" { spawn "kate" "--new"; }
+        Mod+Shift+C hotkey-overlay-title="Calculator" { spawn "kcalc"; }
 
         // Window focus (Vim-style)
         Mod+H { focus-column-left; }
