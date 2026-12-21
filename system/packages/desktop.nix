@@ -16,7 +16,7 @@
     wf-recorder # Screen recording for Wayland
     wl-clipboard # Wayland clipboard utilities
     cliphist # Clipboard history manager
-    xwayland-satellite # XWayland support for X11 apps
+    fast-track.xwayland-satellite # XWayland for X11 apps (fast-track: Steam menu fix test)
 
     # File Manager & GVFS
     gvfs # Virtual filesystem (USB, network shares)
