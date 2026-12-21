@@ -25,8 +25,6 @@
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
-  boot.initrd.systemd.enable = true;
-
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/41ae78c5-7516-46c7-a1a6-150ec7695d6c";
     fsType = "ext4";
