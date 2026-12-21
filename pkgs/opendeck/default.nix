@@ -14,6 +14,7 @@
   writeText,
   # Tauri/GTK deps
   openssl,
+  libgit2,
   webkitgtk_4_1,
   glib-networking,
   gtk3,
@@ -123,6 +124,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     openssl
+    libgit2
     webkitgtk_4_1
     glib-networking
     gtk3
@@ -135,6 +137,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   doCheck = false;
+
+  # cargo-tauri's build watches src-tauri/Cargo.toml via inotify. On kernel 6.18
+  # inotify_add_watch fails ENOSPC inside the nix user-namespace sandbox (even
+  # with max_user_watches=524288 and the watch budget nearly empty), aborting the
+  # tauri build. Building unsandboxed sidesteps it. Needs nix.settings.sandbox =
+  # "relaxed" on hosts that build opendeck (ZVIJER).
+  __noChroot = true;
 
   preFixup = ''
     gappsWrapperArgs+=(

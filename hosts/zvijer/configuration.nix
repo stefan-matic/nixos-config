@@ -50,6 +50,10 @@ in
     nix.settings.max-jobs = 4;
     nix.settings.cores = 8;
 
+    # opendeck (tauri) needs __noChroot to escape the sandbox, where kernel 6.18
+    # breaks inotify_add_watch for its build-time file watcher. Honor __noChroot.
+    nix.settings.sandbox = "relaxed";
+
     # Pass settings to child modules
     _module.args = {
       inherit systemSettings userSettings;
