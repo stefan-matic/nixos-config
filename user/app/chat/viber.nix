@@ -47,9 +47,12 @@ let
       # nixpkgs' viber launcher hardcodes QT_QPA_PLATFORM=xcb, and post-Qt6-bump
       # the xcb plugin needs libxcb-cursor which isn't shipped -> crash. Bypass
       # that launcher and wrap the real binary directly, forcing Wayland.
+      # Qt FFmpeg HW decode via nvidia-vaapi-driver deadlocks the GUI thread
+      # in vaSyncSurface when a video plays; force software decoding.
       rm $out/bin/viber
       makeWrapper ${viber}/opt/viber/Viber $out/bin/viber \
         --prefix LD_LIBRARY_PATH : "${libxml2-legacy.out}/lib:${pkgs.libxshmfence}/lib" \
+        --set QT_FFMPEG_DECODING_HW_DEVICE_TYPES none \
         --set QT_QPA_PLATFORM wayland \
         --set QT_PLUGIN_PATH "${viber}/opt/viber/plugins" \
         --set QML2_IMPORT_PATH "${viber}/opt/viber/qml"
