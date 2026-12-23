@@ -9,6 +9,9 @@ let
   # Import common Niri configuration builder
   common = import ./common.nix { inherit config pkgs lib; };
 
+  # Stream Deck no longer in use. Flip to true to bring OpenDeck back.
+  enableOpendeck = false;
+
   # ZVIJER-specific configuration
   niriConfig = common.mkNiriConfig {
     deviceType = "desktop";
@@ -207,12 +210,12 @@ in
     ../dms/dms-plugins/nixMonitor-config.json;
 
   # OpenDeck (Stream Deck) — ZVIJER-only (Stream Deck hardware lives here).
-  home.packages = [ pkgs.opendeck ];
+  home.packages = lib.mkIf enableOpendeck [ pkgs.opendeck ];
 
   # OpenDeck (Stream Deck) as a managed user service. Replaces the niri
   # spawn-at-startup so shutdown can SIGKILL its whole cgroup (Wine
   # winedevice.exe ignores SIGTERM) instead of waiting out the stop timeout.
-  systemd.user.services.opendeck = {
+  systemd.user.services.opendeck = lib.mkIf enableOpendeck {
     Unit = {
       Description = "OpenDeck (Stream Deck)";
       PartOf = [ "graphical-session.target" ];
