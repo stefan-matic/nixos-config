@@ -8,9 +8,6 @@
   # in hosts/macbook/homebrew.nix as casks. This file is CLI only.
 
   home.packages = with pkgs; [
-    # System Information
-    fastfetch
-
     # Network utilities
     ipcalc
     ldns
@@ -32,9 +29,6 @@
     # macOS default-application handler, the `xdg-mime` equivalent used by
     # user/app/browser/select-browser.nix on linux.
     duti
-
-    # Media
-    mpv
 
     # Nix utilities (hosts/_common/client.nix installs these system-wide on
     # linux; on darwin they belong to the user profile)

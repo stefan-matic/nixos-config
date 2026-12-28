@@ -9,12 +9,6 @@
     chromium
     # Firefox is managed via programs.firefox (user/app/firefox.nix)
 
-    # Terminal Emulator
-    ghostty
-
-    # System Information
-    fastfetch
-
     # Network utilities (user-level)
     ipcalc
     ldns
@@ -25,7 +19,6 @@
 
     # Media Players
     vlc
-    mpv
     spotify
 
     # Productivity

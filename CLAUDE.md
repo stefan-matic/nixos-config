@@ -258,10 +258,10 @@ See `docs/package-philosophy.md` for details.
 
 **User Packages** (~80+ total):
 
-- `user/packages/common.nix` - Browsers, ghostty, fastfetch, media players, LibreOffice
+- `user/packages/common.nix` - Browsers, media players, LibreOffice
 - `user/packages/development.nix` - Cursor, kubectl, awscli2, terraform, claude-code
 - `user/packages/communication.nix` - Slack, Discord, Element, Zoom, Remmina
-- `user/packages/creative.nix` - Kdenlive, Prusa Slicer, OpenSCAD, ImageMagick
+- `user/packages/creative.nix` - Kdenlive, Prusa Slicer, OpenSCAD
 - `user/packages/gaming.nix` - Lutris, Wine, Vulkan tools
 - `user/packages/productivity.nix` - Affine, wgnord, custom utilities
 

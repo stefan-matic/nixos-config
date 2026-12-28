@@ -20,9 +20,6 @@
     # Text Expander
     espanso-wayland
 
-    # Terminal Enhancements
-    fastfetch
-
     # Jumpin keyboard
     vial
 

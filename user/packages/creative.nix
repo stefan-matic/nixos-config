@@ -21,9 +21,6 @@
     prusa-slicer
     stable.openscad # broken on unstable: missing boost_system
 
-    # Image Manipulation
-    imagemagick
-
     # Image Viewers
     viu
     timg
