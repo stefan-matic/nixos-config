@@ -263,7 +263,7 @@ See `docs/package-philosophy.md` for details.
 - `user/packages/communication.nix` - Slack, Discord, Element, Zoom, Remmina
 - `user/packages/creative.nix` - Kdenlive, Prusa Slicer, OpenSCAD, ImageMagick
 - `user/packages/gaming.nix` - Lutris, Wine, Vulkan tools
-- `user/packages/productivity.nix` - Affine, ProtonVPN, custom utilities
+- `user/packages/productivity.nix` - Affine, wgnord, custom utilities
 
 **Host-specific packages:**
 

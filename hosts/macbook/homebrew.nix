@@ -105,7 +105,6 @@
       # === Security & VPN (user/packages/productivity.nix) ===
       "keepassxc"
       "tailscale-app"
-      "protonvpn"
 
       # === Productivity (user/packages/common.nix, creative.nix) ===
       "libreoffice"
