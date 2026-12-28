@@ -9,12 +9,6 @@
 let
   env = import ./env.nix { inherit pkgs; };
   inherit (env) systemSettings userSettings;
-
-  # Import unstable nixpkgs for DMS
-  unstablePkgs = import inputs.nixpkgs-unstable {
-    system = pkgs.stdenv.hostPlatform.system;
-    config.allowUnfree = true;
-  };
 in
 
 {

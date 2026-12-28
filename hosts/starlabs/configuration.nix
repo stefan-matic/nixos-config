@@ -9,7 +9,6 @@
 let
   env = import ./env.nix { inherit pkgs; };
   inherit (env) systemSettings userSettings;
-  customPkgs = import ../../pkgs { inherit pkgs; };
 in
 
 {
