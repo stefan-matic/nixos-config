@@ -158,7 +158,7 @@ nix flake update
 │   ├── stefanmatic.nix      # NixOS user config (imports package categories)
 │   ├── darwin.nix           # _core + darwin modules (macbook)
 │   ├── android.nix          # Android-specific home config (minimal)
-│   └── services/            # User services (deej, etc.)
+│   └── services/            # User services (syncthing, rustdesk, etc.)
 ├── system/                   # System-level modules
 │   ├── app/                 # Application configs (docker, virtualization)
 │   ├── devices/             # Hardware-specific configs
@@ -189,8 +189,9 @@ nix flake update
 ├── pkgs/                     # Custom package definitions
 │   ├── default.nix
 │   ├── select-browser/
-│   ├── deej-serial-control/
-│   └── deej-new/
+│   ├── steam-fix/
+│   ├── d4-kill/
+│   └── opendeck/
 ├── overlays/                 # Nixpkgs overlays
 │   └── default.nix          # Defines additions, modifications, stable/unstable overlays
 └── themes/                   # Theme configurations
@@ -293,8 +294,6 @@ Access unstable packages in configs with: `pkgs.unstable.<package>`
 Custom packages are defined in `pkgs/default.nix` and available via the additions overlay:
 
 - `select-browser` - Browser selection utility
-- `deej-serial-control` - Arduino-based volume control script
-- `deej-new` - Go-based deej implementation
 
 To build/test custom package:
 
@@ -357,7 +356,6 @@ nix-build -E "with import <nixpkgs> {}; callPackage ./pkgs/<package-name> {}"
 
 **Home-manager services:**
 
-- deej-new: Volume control via serial connection (Arduino)
 - KDE Connect: Phone integration
 - mpris-proxy: Media controls
 

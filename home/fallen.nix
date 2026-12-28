@@ -38,8 +38,6 @@ in
 
     # Commented out services - uncomment if needed
     #../user/app/obs-studio.nix
-    #./services/deej-serial-control.nix
-    #./services/deej-new.nix
   ];
 
   _module.args = {
@@ -56,10 +54,6 @@ in
 
   # RustDesk remote desktop service
   services.rustdesk.enable = true;
-
-  # Enable deej services if needed
-  #services.deej-serial-control.enable = true;
-  #services.deej-new.enable = true;
 
   # Cursor theme
   home.pointerCursor =
