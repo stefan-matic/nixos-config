@@ -5,7 +5,9 @@
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     #nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-25.11";
     nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-25.11";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    # nixpkgs already tracks nixos-unstable. If it moves back to a release
+    # branch, give this its own url again or `unstable.*` becomes stable.
+    nixpkgs-unstable.follows = "nixpkgs";
     nixpkgs-fast-track.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     # Bleeding-edge = raw master, no Hydra gate. Reserved for hand-picked
     # packages that need latest possible upstream (e.g. claude-code).

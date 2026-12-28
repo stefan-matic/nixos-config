@@ -95,7 +95,7 @@ nix flake update
 
 - `nixpkgs` - Main channel (currently nixos-25.11)
 - `nixpkgs-stable` - Stable channel (25.11)
-- `nixpkgs-unstable` - Unstable packages
+- `nixpkgs-unstable` - Unstable packages (follows `nixpkgs`)
 - `home-manager` - User environment management (release-25.11)
 - `dms` - DankMaterialShell (Wayland desktop shell)
 - `nix-on-droid` - Nix environment for Android devices
