@@ -38,9 +38,6 @@ in
     # Services
     ./services/rustdesk.nix
     ./services/syncthing-stignore.nix # home-folder allowlist
-
-    # Commented out services - uncomment if needed
-    #../user/app/obs-studio.nix
   ];
 
   _module.args = {

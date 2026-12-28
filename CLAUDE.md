@@ -192,9 +192,8 @@ nix flake update
 │   ├── steam-fix/
 │   ├── d4-kill/
 │   └── opendeck/
-├── overlays/                 # Nixpkgs overlays
-│   └── default.nix          # Defines additions, modifications, stable/unstable overlays
-└── themes/                   # Theme configurations
+└── overlays/                 # Nixpkgs overlays
+    └── default.nix          # Defines additions, modifications, stable/unstable overlays
 ```
 
 ### Configuration Pattern

@@ -35,9 +35,6 @@ in
 
     # Services
     ./services/rustdesk.nix
-
-    # Commented out services - uncomment if needed
-    #../user/app/obs-studio.nix
   ];
 
   _module.args = {
