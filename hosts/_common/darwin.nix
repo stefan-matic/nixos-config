@@ -75,8 +75,8 @@
 
   time.timeZone = systemSettings.timezone;
 
-  # Same overlay stack as NixOS, minus the two that only exist to serve linux
-  # GUI packages: `nur` (firefox-addons) and `claude-desktop` (debian build).
+  # Same overlay stack as NixOS, minus `nur` (firefox-addons), which only
+  # serves linux GUI packages.
   nixpkgs = {
     hostPlatform = "aarch64-darwin";
     overlays = [

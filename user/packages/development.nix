@@ -103,9 +103,6 @@ in
       # Kubernetes IDE - electron, linux-only in nixpkgs (cask: lens)
       fast-track.lens
 
-      # Temp disabled 2026-06-03: aaddrick patcher fails on Claude Desktop
-      # 1.10628.0 (addTrustedFolder anchor not found). Re-enable when upstream fixes.
-      # claude-desktop
       # fast-track.amazon-q-cli # no longer needed
 
       # Speech-to-text, wayland-bound

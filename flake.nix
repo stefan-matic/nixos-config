@@ -53,11 +53,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    claude-desktop = {
-      url = "github:aaddrick/claude-desktop-debian";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Hermes Agent (Nous Research) - CLI + Electron desktop app.
     # nixpkgs NOT followed: no binary cache, and its pnpm/uv2nix hashes
     # are only tested against upstream's own pin.
