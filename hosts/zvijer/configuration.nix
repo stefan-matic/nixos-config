@@ -295,7 +295,10 @@ in
           "Workspace" = {
             path = "/home/${userSettings.username}/Workspace";
             devices = [ "unraid" ];
-            id = "cypve-yruqr";
+            # Replaces cypve-yruqr, whose index had grown to ~10 GB. Ignores
+            # live in the synced ~/Workspace/.stglobalignore.
+            id = "workspace-v2";
+            rescanIntervalS = 86400; # the watcher picks up live changes
           };
           "3D Print" = {
             path = "/home/${userSettings.username}/3D Print";
