@@ -13,6 +13,7 @@
     ./default.nix
     # Home-manager as NixOS module for single-command deployment
     inputs.home-manager.nixosModules.home-manager
+    ../../system/app/chrome.nix
     ../../system/app/virtualization.nix
     ../../system/bluetooth.nix
     ../../system/packages/desktop.nix
@@ -109,9 +110,6 @@
       customPkgs = import ../../pkgs { inherit pkgs; };
     in
     [
-      # Essential system utilities
-      (unstable.google-chrome.override { commandLineArgs = [ "--disable-print-preview" ]; }) # System print dialog
-
       # Custom packages (common to all client hosts)
       customPkgs.select-browser # Browser selection utility
 
