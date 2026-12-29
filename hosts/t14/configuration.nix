@@ -54,6 +54,7 @@ in
         ../../home/stefanmatic.nix
         ../../user/wm/niri/laptop.nix
         ../../user/wm/dms/dankcalendar.nix
+        ../../user/app/git/synced-repos.nix
       ];
     };
 
@@ -75,6 +76,11 @@ in
         devices = {
           unraid = {
             id = "2T25XJC-SXWEDMA-DF4P57K-55AQCXQ-2MYHHLJ-IXF24KU-HNMUWRN-4W2R3AY";
+            # Fixed address so it also connects directly over the home VPN.
+            addresses = [
+              "tcp://10.100.22.10:22000"
+              "dynamic"
+            ];
           };
         };
         folders = {
@@ -116,7 +122,11 @@ in
           "Workspace" = {
             path = "/home/${userSettings.username}/Workspace";
             devices = [ "unraid" ];
-            id = "cypve-yruqr";
+            id = "workspace-v2";
+            rescanIntervalS = 86400; # the watcher picks up live changes
+            # Receive-only until this laptop's old copy is checked for stale
+            # files. Remove the line to sync laptop work back.
+            type = "receiveonly";
           };
           "Claude Code" = {
             path = "/home/${userSettings.username}/.claude";
