@@ -12,6 +12,7 @@
 {
   imports = [
     ./_core.nix
+    ../user/app/git/synced-repos.nix
 
     # Window manager - paneru stands in for niri
     ../user/wm/paneru/macbook.nix

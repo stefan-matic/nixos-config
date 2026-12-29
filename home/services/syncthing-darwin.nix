@@ -2,6 +2,7 @@
 
 let
   unraid = "2T25XJC-SXWEDMA-DF4P57K-55AQCXQ-2MYHHLJ-IXF24KU-HNMUWRN-4W2R3AY";
+  zvijer = "TN2E6I3-L5GQH6N-4N72GYO-64LQ2C3-KMIDSWX-WFVF6XE-TPR2JT7-UJIQNQ6";
   home = config.home.homeDirectory;
 in
 {
@@ -35,7 +36,23 @@ in
     overrideFolders = true;
 
     settings = {
-      devices.unraid.id = unraid;
+      devices.unraid = {
+        id = unraid;
+        # Fixed address so it also connects directly over the home VPN.
+        addresses = [
+          "tcp://10.100.22.10:22000"
+          "dynamic"
+        ];
+      };
+
+      # Only for Workspace: direct link for when both are at home.
+      devices.zvijer = {
+        id = zvijer;
+        addresses = [
+          "tcp://10.100.10.10:22000"
+          "dynamic"
+        ];
+      };
 
       folders = {
         "Claude Code" = {
@@ -45,9 +62,16 @@ in
         };
 
         "Workspace" = {
-          id = "cypve-yruqr";
+          id = "workspace-v2";
           path = "${home}/Workspace";
-          devices = [ "unraid" ];
+          devices = [
+            "unraid"
+            "zvijer"
+          ];
+          rescanIntervalS = 86400; # the watcher picks up live changes
+          # Receive-only until this laptop's old copy is checked for stale
+          # files. Remove the line to sync laptop work back.
+          type = "receiveonly";
         };
 
         # The home-directory folder. Despite the id it is not the flake
