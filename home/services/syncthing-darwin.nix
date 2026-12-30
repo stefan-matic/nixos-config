@@ -73,9 +73,6 @@ in
             "zvijer"
           ];
           rescanIntervalS = 86400; # the watcher picks up live changes
-          # Receive-only until this laptop's old copy is checked for stale
-          # files. Remove the line to sync laptop work back.
-          type = "receiveonly";
         };
 
         # The home-directory folder. Despite the id it is not the flake
