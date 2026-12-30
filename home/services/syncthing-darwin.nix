@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 let
   unraid = "2T25XJC-SXWEDMA-DF4P57K-55AQCXQ-2MYHHLJ-IXF24KU-HNMUWRN-4W2R3AY";
@@ -6,6 +6,10 @@ let
   home = config.home.homeDirectory;
 in
 {
+  # home-manager starts it as a "Background" process, which macOS throttles:
+  # filling ~/Workspace ran at 3 files/s instead of about 100.
+  launchd.agents.syncthing.config.ProcessType = lib.mkForce "Interactive";
+
   # Native Syncthing, replacing the hand-created Docker container that used
   # to run this (image syncthing/syncthing, config in ~/Docker/syncthing).
   #
