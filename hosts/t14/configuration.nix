@@ -82,6 +82,14 @@ in
               "dynamic"
             ];
           };
+          # Only for Workspace: direct link for when both are at home.
+          zvijer = {
+            id = "TN2E6I3-L5GQH6N-4N72GYO-64LQ2C3-KMIDSWX-WFVF6XE-TPR2JT7-UJIQNQ6";
+            addresses = [
+              "tcp://10.100.10.10:22000"
+              "dynamic"
+            ];
+          };
         };
         folders = {
           "dotfiles" = {
@@ -121,7 +129,10 @@ in
           };
           "Workspace" = {
             path = "/home/${userSettings.username}/Workspace";
-            devices = [ "unraid" ];
+            devices = [
+              "unraid"
+              "zvijer"
+            ];
             id = "workspace-v2";
             rescanIntervalS = 86400; # the watcher picks up live changes
             # Receive-only until this laptop's old copy is checked for stale
