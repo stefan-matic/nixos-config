@@ -252,6 +252,9 @@ in
           macbook = {
             id = "U7C2CIJ-562RSFS-IQRWMCH-ANQRJPC-DZBODXZ-3BIAVDM-K7N7XBQ-VZOEHQA";
           };
+          t14 = {
+            id = "BOTWEXA-5BVYDLA-O2JRS2T-WVFLV32-ULME3LM-LJTK75Z-S3XLWLP-XN3NTAI";
+          };
         };
         folders = {
           "dotfiles" = {
@@ -291,11 +294,12 @@ in
           };
           "Workspace" = {
             path = "/home/${userSettings.username}/Workspace";
-            # macbook directly as well: much faster than through UNRAID's
+            # The laptops directly as well: much faster than through UNRAID's
             # array when both are at home.
             devices = [
               "unraid"
               "macbook"
+              "t14"
             ];
             # Replaces cypve-yruqr, whose index had grown to ~10 GB. Ignores
             # live in the synced ~/Workspace/.stglobalignore.
