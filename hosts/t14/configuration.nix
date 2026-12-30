@@ -135,9 +135,6 @@ in
             ];
             id = "workspace-v2";
             rescanIntervalS = 86400; # the watcher picks up live changes
-            # Receive-only until this laptop's old copy is checked for stale
-            # files. Remove the line to sync laptop work back.
-            type = "receiveonly";
           };
           "Claude Code" = {
             path = "/home/${userSettings.username}/.claude";
